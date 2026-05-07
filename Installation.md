@@ -33,15 +33,18 @@ The first launch creates `data/` (pages, schedules, todos, history.db, render ca
 
 ## Panel listener (the Pi side)
 
-The companion does the rendering; the Pi does the painting. The listener is a small loop on the Pi that:
+The companion does the rendering; the Pi does the painting. The reference listener lives in its own repo:
 
-1. Subscribes to `MQTT_TOPIC_UPDATE`
-2. When a payload arrives, downloads the PNG from `<PUBLIC_BASE_URL>/renders/<file>.png`
-3. Rotates / scales / colour-corrects per the wire payload
-4. Calls `inky.set_image(...)` and refreshes the panel
-5. Publishes status back on `MQTT_TOPIC_STATUS`
+```bash
+# On the Raspberry Pi attached to the panel:
+git clone https://github.com/dmellok/inky-dash-listener.git
+cd inky-dash-listener
+sudo ./install.sh
+```
 
-A reference listener implementation isn't included in this repo — the simplest path is the Pimoroni Inky library examples extended with `paho-mqtt`. The wire payload shape is documented in [[Architecture]].
+This installs `inky-mqtt.service` (a systemd unit) which subscribes to `inky/update`, fetches the rendered PNG, paints it onto the Inky Impression, and republishes panel state to `inky/status`. Make sure the companion's `MQTT_TOPIC_UPDATE` matches the listener's `MQTT_TOPIC` (default `inky/update` on both — leave it alone and it just works).
+
+Full setup, MQTT contract, troubleshooting → [[Panel listener]].
 
 ## Verifying the install
 

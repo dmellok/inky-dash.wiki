@@ -4,9 +4,10 @@ A Flask companion for [Pimoroni Inky Impression](https://shop.pimoroni.com/produ
 
 ## Getting started
 
-- **[[Installation]]** — clone, virtualenv, dependencies, the `.env` file, the panel listener
+- **[[Installation]]** — clone, virtualenv, dependencies, the `.env` file
 - **[[Quickstart]]** — first dashboard in five minutes
 - **[[Configuration]]** — every env var explained, panel auto-detect, MQTT topics
+- **[[Panel listener]]** — running the listener on the Raspberry Pi attached to your panel
 
 ## Using the app
 

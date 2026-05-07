@@ -5,6 +5,7 @@
 - [[Installation]]
 - [[Quickstart]]
 - [[Configuration]]
+- [[Panel listener]]
 
 **Using the app**
 - [[Dashboards]]
