@@ -1,27 +1,21 @@
-# Inky Dash
+# Inky Dash Wiki
 
-A Flask companion for [Pimoroni Inky Impression](https://shop.pimoroni.com/products/inky-impression-7-3) e-ink panels. Compose dashboards in the browser, render them to PNG via headless Chromium, and push to your panel over MQTT.
+Flask companion that composes dashboards in the browser, renders them through Playwright + Pillow, and pushes them to a Pimoroni Inky Impression e-ink panel over MQTT.
 
-## Getting started
+> **Note:** these pages were rewritten when v3 was archived. The v3 docs are gone — they referenced APIs and a layout system that no longer exist. The v3 source is archived at the [`v3-final`](https://github.com/dmellok/inky-dash/tree/v3-final) tag if you need it.
 
-- **[[Installation]]** — clone, virtualenv, dependencies, the `.env` file
-- **[[Quickstart]]** — first dashboard in five minutes
-- **[[Configuration]]** — every env var explained, panel auto-detect, MQTT topics
-- **[[Panel listener]]** — running the listener on the Raspberry Pi attached to your panel
+## Start here
 
-## Using the app
+- **[Writing a plugin](Writing-a-plugin)** — tutorial-style usage guide. Walks through the 30-second plugin, then layers on cell options, server-side fetch, settings, dynamic dropdowns, admin pages, theming, and testing.
 
-- **[[Dashboards]]** — composing pages with cell layouts, per-cell themes, the editor
-- **[[Schedules]]** — interval + one-shot schedules, priority drag-to-reorder
-- **[[Send page]]** — pushing files, URLs, webpages, saved dashboards
-- **[[Themes and fonts]]** — palette structure, the theme builder, the font weight picker
+## In the repo
 
-## Reference
+- **[`README.md`](https://github.com/dmellok/inky-dash/blob/main/README.md)** — feature tour with screenshots
+- **[`docs/v4-brief.md`](https://github.com/dmellok/inky-dash/blob/main/docs/v4-brief.md)** — architecture + milestone roadmap
+- **[`docs/v4-plugins.md`](https://github.com/dmellok/inky-dash/blob/main/docs/v4-plugins.md)** — formal plugin contract spec
+- **[`plugins/example_minimal/`](https://github.com/dmellok/inky-dash/tree/main/plugins/example_minimal)** — six-field manifest + 10-line client
+- **[`plugins/example_full/`](https://github.com/dmellok/inky-dash/tree/main/plugins/example_full)** — every contract feature in one place
 
-- **[[Plugins]]** — every bundled widget, theme, font and admin plugin
-- **[[Building a plugin]]** — the plugin contract: `plugin.json`, `server.py`, `client.{js,css}`
-- **[[Architecture]]** — request flow, render pipeline, where state lives
+## Pi-side listener
 
----
-
-The repo lives at [dmellok/inky-dash](https://github.com/dmellok/inky-dash). Issues + discussions live there too.
+The MQTT consumer that actually paints to the panel lives in a separate repo: [`dmellok/inky-dash-listener`](https://github.com/dmellok/inky-dash-listener). The wire format hasn't changed since v3 — the same listener works on both.
