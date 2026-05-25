@@ -68,12 +68,13 @@ Wrong base URL ⇒ the panel never paints, even though the broker shows publishe
 
 ## 6. Choose the publish path(s)
 
-`/settings` → **Push targets**. Two independent flows, each opt-in:
+`/settings` → **Push targets**. Three independent flows, any subset opt-in:
 
 - **Pi listener** (`publish_python`, on by default) — publishes a PNG-URL JSON payload to `inky/update`. Pair with [`dmellok/inky-dash-listener`](https://github.com/dmellok/inky-dash-listener) on a Raspberry Pi attached to the panel.
+- **Pi listener (bin)** (`publish_pi_bin`) — same Pi listener, newer wire: publishes a `.bin`-URL payload (`{"bin": "..."}`) on its own topic (default `inky/bin`). The .bin is the panel-native 4-bpp packed buffer — listener fetches and writes straight to the panel, no on-device quantise. Pair with a bin-capable build of the Pi listener.
 - **ESP32 client** (`publish_esp32`) — publishes a panel-native `.bin`-URL JSON payload, retained, to `inky/esp32/update`. Pair with [`dmellok/esp32-inky-dash-client`](https://github.com/dmellok/esp32-inky-dash-client). See **[ESP32 client](ESP32-client)** for the dedicated walkthrough.
 
-Both can be on at once — every push generates both payloads. Both off is also valid: useful for "render to disk for HA / debug" without broker traffic.
+Any combination is valid — every push generates all enabled payloads. All off is also valid: useful for "render to disk for HA / debug" without broker traffic. The two .bin consumers share the same packed file on disk; the .bin is only generated once per push regardless of how many bin topics are publishing.
 
 The exact wire format for each is on the **[MQTT contract](MQTT-contract)** page.
 

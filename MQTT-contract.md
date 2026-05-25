@@ -7,12 +7,13 @@ Formal wire-format spec for the topics Inky Dash publishes to and subscribes fro
 | Topic (default) | Direction | Retained | Payload format |
 | --- | --- | --- | --- |
 | `inky/update` | publish → | no | JSON: PNG-URL payload (Pi listener wire format) |
+| `inky/bin` | publish → | no | JSON: `.bin`-URL payload for the bin-capable Pi listener |
 | `inky/status` | ← subscribe | yes | JSON: listener heartbeat (Pi side) |
 | `inky/esp32/update` | publish → | **yes** | JSON: `.bin`-URL payload (ESP32 wire format) |
 | `inky/esp32/config` | publish → / ← subscribe | **yes** | JSON: `{"sleep_interval_s": int}` |
 | `inky/esp32/status` | ← subscribe | yes | JSON: ESP32 heartbeat |
 
-All five topic names are configurable under `/settings`. The defaults match the firmware/listener constants — change only if you're running multiple devices on the same broker.
+All six topic names are configurable under `/settings`. The defaults match the firmware/listener constants — change only if you're running multiple devices on the same broker.
 
 QoS is **1** across the board.
 
@@ -47,6 +48,28 @@ The original Inky Dash wire format. **Frozen since v3** — the same Pi listener
 | `saturation` | float | `0.0`–`1.0`. Passed to the listener's quantiser. |
 
 The PNG itself is **full-colour** — gamut projection happens on the Pi listener side because it knows its own ink primaries.
+
+---
+
+## `inky/bin` — Pi listener (bin mode)
+
+Newer Pi-listener builds can also consume the panel-native `.bin` format directly — same bytes the ESP32 firmware accepts. This topic is the entry point for that path. When the Pi listener supports it, you can enable this publish flow alongside or instead of `inky/update`.
+
+**Direction**: companion → broker. Companion publishes; the bin-capable Pi listener subscribes.
+
+**Retain**: `false`. The Pi is always on, so retain offers no benefit and the semantics stay aligned with `inky/update`.
+
+**Payload** (JSON):
+
+```json
+{ "bin": "http://192.168.50.42:5555/renders/abc123def456.bin" }
+```
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `bin` | string | HTTP(S) URL to the panel-native `.bin` at `/renders/<digest>.bin`. Note: key is `bin`, not `url` — so the listener can route on payload shape if it's subscribed to both this and `inky/update`. |
+
+Same .bin file as the ESP32 path consumes; the companion packs it exactly once and both consumers fetch it independently. See the `inky/esp32/update` section below for the file format details.
 
 ---
 
