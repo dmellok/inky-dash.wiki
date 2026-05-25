@@ -6,7 +6,10 @@ Flask companion that composes dashboards in the browser, renders them through Pl
 
 ## Start here
 
+- **[Setup](Setup)** — first-run walkthrough: install, password, broker, panel, base URL, publish targets, first push.
 - **[Writing a plugin](Writing-a-plugin)** — tutorial-style usage guide. Walks through the 30-second plugin, then layers on cell options, server-side fetch, settings, dynamic dropdowns, admin pages, theming, and testing.
+- **[MQTT contract](MQTT-contract)** — formal wire-format spec for all five topics (publish + subscribe, both wire formats).
+- **[ESP32 client](ESP32-client)** — operator walkthrough for the battery-powered Waveshare path: publish toggle, quantiser knobs, status indicator, deep-sleep interval.
 
 ## In the repo
 
@@ -18,8 +21,8 @@ Flask companion that composes dashboards in the browser, renders them through Pl
 
 ## Pi-side listener
 
-The MQTT consumer that actually paints to the panel lives in a separate repo: [`dmellok/inky-dash-listener`](https://github.com/dmellok/inky-dash-listener). The wire format hasn't changed since v3 — the same listener works on both.
+The MQTT consumer that actually paints to the panel lives in a separate repo: [`dmellok/inky-dash-listener`](https://github.com/dmellok/inky-dash-listener). The wire format hasn't changed since v3 — the same listener works on both. Contract details: [MQTT contract → `inky/update`](MQTT-contract#inkyupdate--pi-listener).
 
 ## ESP32 client
 
-A separate firmware for battery-powered Waveshare Spectra-6 panels lives at [`dmellok/esp32-inky-dash-client`](https://github.com/dmellok/esp32-inky-dash-client). The companion publishes a panel-native `.bin` URL (4 bpp packed, retained) that the firmware streams straight to SPI on each wake — different wire format from the Pi listener, but both publish flows can run alongside each other. Toggle either path under `/settings`.
+A separate firmware for battery-powered Waveshare Spectra-6 panels lives at [`dmellok/esp32-inky-dash-client`](https://github.com/dmellok/esp32-inky-dash-client). The companion publishes a panel-native `.bin` URL (4 bpp packed, retained) that the firmware streams straight to SPI on each wake — different wire format from the Pi listener, but both publish flows can run alongside each other. Toggle either path under `/settings`. Setup walkthrough: [ESP32 client](ESP32-client).
